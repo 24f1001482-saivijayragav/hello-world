@@ -1,0 +1,32 @@
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student App</title>
+    <style>body{font-family:sans-serif;padding:1rem}#output{white-space:pre-wrap}</style>
+</head>
+<body>
+    <h1>Student App</h1>
+    <p id="brief">Create a simple calculator with basic arithmetic operations</p>
+    <div id="output">Loading...</div>
+
+    <script>
+    function getParam(name){const u=new URL(location.href);return u.searchParams.get(name)}
+    const url = getParam('url');
+    const out = document.getElementById('output');
+    if(url){
+        out.textContent = 'Provided URL: ' + url;
+        const img = document.createElement('img'); 
+        img.src = url; 
+        img.style.maxWidth='90%'; 
+        img.alt='provided';
+        out.innerHTML=''; 
+        out.appendChild(img);
+    } else {
+        out.textContent = 'No URL provided — using attachment if present.';
+    }
+    </script>
+</body>
+</html>
